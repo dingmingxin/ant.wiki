@@ -203,3 +203,9 @@ pipeline "update"
 即：system 本身不关心执行流的次序，pipeline 规划它们。
 
 不同的游戏可以共享同一个特性，但可以有不同的 pipeline 。在不同的 pipeline 下，同一个特性表现出的行为可能不同。你可以通过 pipeline 屏蔽引用的某个特性中指定的执行流程；调整执行次序；一个特性也可以实现多个不同的执行流程，让不同的 pipeline 选择其一使用。
+
+### feature
+
+.ecs 文件中可以再用 feature 申明一个子特性。并用 .implement 指定子特性的定义文件，即另一个 .ecs 文件。
+
+加载这个主特性，并不会一起加载其中定义的子特性。子特性需用 feature_name|subfeature 为名显式导入。
