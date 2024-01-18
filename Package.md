@@ -20,7 +20,7 @@ Ant 的包（Package）是功能和数据的封装单位。一个基于 Lua 编�
 local m = require "modname"
 ```
 
-require 会去查找 `/pkg/foo.bar/modname.lua` 或是 `/pkg/foo.bar/modname/init.lua` 等等，工作方式个原生 Lua 的 require 一致。但你可以在不同的包下使用相同的模块名，require 找到的会是不同的源文件。
+require 会去查找 `/pkg/foo.bar/modname.lua` 。但你可以在不同的包下使用相同的模块名，require 找到的会是不同的源文件。
 
 require 不支持引用外部包里的子模块，工作环境不能超出当前包。
 
@@ -46,6 +46,14 @@ Ant 引擎使用 ltask 来使用处理器的多核，并将功能模块分离到
 服务也是用 Lua 实现，它的源代码也是放在包系统内。引擎规定，所有服务的主文件必须放在某个包的 service 目录下。例如，引擎内置了一个 webserver 用于游戏在运行时窥探自身的内部状态，开发者可以通过浏览器连上这个 webserver 查看运行时的各种数据。
 
 这个 webserver 被实现为一个服务，这个服务放在 ant.webserver 这个包里面。那么，该服务的源代码就处于 vfs 中的 `/pkg/ant.webserver/service/webserver.lua`
+
+启动这个服务可以用：
+
+```lua
+ltask.uniqueservice "ant.webserver|webserver"
+```
+
+`ant.webserver|webserver` 描述了这是一个位于 `ant.webserver` 包中名为 webserver 的服务。
 
 ---
 
