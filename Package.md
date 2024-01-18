@@ -39,6 +39,10 @@ local ecs = ...
 
 当我们写 `ecs.require "module"` 其实查找的是当前包内的 module.lua 这个源文件，它的第一行一定是 `local ecs = ...` 。和原生 require 不同，`ecs.require` 还可以引用外部包中的 ECS 模块，我们可以写 `ecs.require "foo.bar|module"` ，它会去查找 `/pkg/foo.bar/module.lua` 这个文件。
 
+## ECS 特性
+
+特性是 Ant 引擎的 [[ECS]] 架构中的一个概念。当使用 `import_feature(name)` 时，将引入定义在 name 这个包内的主特性。`import_feature()` 会解析 `/pkg/name/package.ecs` 这个特性定义文件。
+
 ## ltask 服务
 
 Ant 引擎使用 ltask 来使用处理器的多核，并将功能模块分离到不同的服务中。这些服务各自处于独立的 Lua 虚拟机，被 ltask 调度到不同的线程运行。服务间通过消息通讯，而不能直接共享状态。简单来说，一个服务中用 Lua 定义的全局变量，另一个服务的 Lua 代码是无法访问的。
@@ -57,7 +61,7 @@ ltask.uniqueservice "ant.webserver|webserver"
 
 ---
 
-一个包中可以同时包含有代码包、ECS 模块、ltask 服务的实现。也可以不包含以上任何东西，纯粹是一组数据。通常，多媒体资产就放在这种纯数据包里面。对于 Ant 引擎来说，几乎全部代码和数据都是由一个个的包构成的。除了少许例外：
+一个包中可以同时包含有代码包、ECS 模块或特性、ltask 服务的实现。也可以不包含以上任何东西，纯粹是一组数据。通常，多媒体资产就放在这种纯数据包里面。对于 Ant 引擎来说，几乎全部代码和数据都是由一个个的包构成的。除了少许例外：
 
 * 第一个启动脚本。
 * /engine 放置了一些自举用的代码。
