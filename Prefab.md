@@ -178,7 +178,7 @@ entities = prefab.tag['*']
 
 对于单独 entity ，通常是用 `world:create_entity()` 构造出来的，可以使用 `world:remove_entity()` 销毁。
 
-如果是由 `world:create_instance()` 实例化的一组 entity ，应该使用 `world:remove_instance()` 销毁。但你也可以单独用 `world:remove_entity()` 销毁其中的一部分。由于 entity 的 id 是唯一的，在修会后也不会被复用，所以即使用 `remove_entity` 先销毁了部分 entity ，再调用 `remove_instance` 也是安全的。即：同一个 entity id 可以被重复销毁。
+如果是由 `world:create_instance()` 实例化的一组 entity ，应该使用 `world:remove_instance()` 销毁。但你也可以单独用 `world:remove_entity()` 销毁其中的一部分。由于 entity 的 id 是唯一的，在销毁后也不会被复用，所以即使用 `remove_entity` 先销毁了部分 entity ，再调用 `remove_instance` 也是安全的。即：同一个 entity id 可以被重复销毁。
 
 销毁 entity 也是异步的，当调用完 `remove_entity` 或 `remove_instance` 后，entity 并没有马上从 ecs 的 world 中抹掉。它们找当前帧的末尾才真正删除。如果你需要在 entity 真正被销毁时做一些事情，应该在你的 [[ECS]] 系统中添加一个叫做 `entity_remove` 的 stage ，在该 stage 中利用 `world:select "REMOVED component_name:in"` 删选出当前帧被删掉的组件，并做一些收尾的工作。
 
